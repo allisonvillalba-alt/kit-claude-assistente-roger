@@ -35,8 +35,10 @@ if [ $BRAIN -eq 1 ]; then mkdir -p "$C/brain"; [ -f "$C/brain/Brain.md" ] || cp 
 echo "[4/5] Estilo 'Econômico'$( [ $BRAIN -eq 1 ] && echo ' e Segundo Cérebro em ~/.claude/brain')"
 
 # settings.json: só acrescenta chaves que faltam (precisa de python3)
-if command -v python3 >/dev/null; then
-  python3 - "$C/settings.json" "$KIT/config/settings.kit.json" "$LIB" <<'PY'
+PY=""
+for c in python3 python; do "$c" -c 'import json' >/dev/null 2>&1 && { PY="$c"; break; }; done
+if [ -n "$PY" ]; then
+  "$PY" - "$C/settings.json" "$KIT/config/settings.kit.json" "$LIB" <<'PY'
 import json, os, sys
 sp, fp = sys.argv[1], sys.argv[2]
 s = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {}
@@ -55,7 +57,7 @@ json.dump(s, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 PY
   echo "[5/5] settings.json atualizado"
 else
-  echo "[5/5] Sem python3: copie à mão as chaves de config/settings.kit.json"
+  echo "[5/5] Sem Python: copie à mão as chaves de config/settings.kit.json"
 fi
 echo "Obs.: a barra de status e o log de sessões são scripts PowerShell; no Mac/Linux só funcionam com 'pwsh' instalado (veja o README)."
 echo "Pronto. Preencha a seção 0 'SOBRE MIM' do CLAUDE.md e reinicie o Claude Code."
