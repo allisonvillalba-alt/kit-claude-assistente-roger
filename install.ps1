@@ -52,7 +52,8 @@ $copied = 0; $skipped = @()
 Get-ChildItem (Join-Path $kit 'skills') -Directory | ForEach-Object {
     $dest = Join-Path $claude "skills\$($_.Name)"
     if ((Test-Path $dest) -and -not $Force) { $skipped += $_.Name; return }
-    Copy-Item $_.FullName $dest -Recurse -Force
+    New-Item -ItemType Directory -Force $dest | Out-Null
+    Copy-Item (Join-Path $_.FullName '*') $dest -Recurse -Force   # mescla: atualiza arquivos do kit e preserva os seus (ex.: marca gravada)
     $copied++
 }
 Say "[3/6] Skills copiadas: $copied"

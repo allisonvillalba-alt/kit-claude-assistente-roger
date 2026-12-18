@@ -26,7 +26,7 @@ n=0; skip=""
 for d in "$KIT"/skills/*/; do
   name="$(basename "$d")"
   if [ -e "$C/skills/$name" ] && [ $FORCE -eq 0 ]; then skip="$skip $name"; continue; fi
-  rm -rf "$C/skills/$name"; cp -R "$d" "$C/skills/$name"; n=$((n+1))
+  mkdir -p "$C/skills/$name"; cp -R "$d". "$C/skills/$name/"; n=$((n+1))  # mescla, preserva arquivos seus
 done
 echo "[3/5] Skills copiadas: $n"; [ -n "$skip" ] && echo "      Já existiam (use --force para trocar):$skip"
 
