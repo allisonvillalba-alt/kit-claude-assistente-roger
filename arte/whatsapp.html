@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700;800;900&family=Red+Hat+Text:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F4F0;--ink:#14161C;--txt:#2B3038;--mut:#5E6A75;--line:#E3E1DA;--ac:#4338CA;--ac2:#EEF0FF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#888;font-family:'Red Hat Text',sans-serif;color:var(--txt)}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);margin-bottom:20px}
+.s.dk{background:var(--ink);color:#C9CDD6}
+.hd{position:absolute;left:84px;right:84px;top:60px;display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding-bottom:24px;border-bottom:2px solid var(--line)}
+.hd b{color:var(--ink)}
+.dk .hd{border-color:rgba(255,255,255,.14);color:#8B93A1}.dk .hd b{color:#fff}
+.bd{position:absolute;left:84px;right:84px;top:190px}
+.ey{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.dk .ey{color:#A5B4FC}
+h1{font-family:'Schibsted Grotesk',sans-serif;font-weight:900;font-size:96px;line-height:.98;letter-spacing:-.035em;color:var(--ink);margin-top:18px}
+h1 span{color:var(--ac)}
+.dk h1{color:#fff}.dk h1 span{color:#A5B4FC}
+.p{font-size:40px;line-height:1.38;margin-top:34px}
+.p b{color:var(--ink)}
+.stats{display:flex;margin-top:64px;border-top:2px solid var(--line)}
+.st{flex:1;padding-top:30px}
+.st+.st{border-left:2px solid var(--line);padding-left:30px}
+.st .n{font-family:'Schibsted Grotesk',sans-serif;font-weight:900;font-size:120px;line-height:1;color:var(--ac);letter-spacing:-.04em}
+.st .l{font-size:32px;color:var(--ink);font-weight:500;margin-top:10px;line-height:1.2}
+.list{margin-top:44px}
+.it{display:grid;grid-template-columns:76px 1fr;gap:26px;padding:26px 0;border-top:2px solid var(--line)}
+.num{width:68px;height:68px;border-radius:50%;background:var(--ac);color:#fff;font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center}
+.it .t{font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:48px;line-height:1.05;color:var(--ink);letter-spacing:-.02em}
+.it .t small{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:24px;letter-spacing:.08em;color:var(--mut);margin-left:12px;vertical-align:6px}
+.it .d{font-size:36px;line-height:1.3;margin-top:8px}
+.day{margin-top:40px}
+.ev{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:25px 0;border-top:2px solid var(--line);align-items:baseline}
+.ev .h{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:38px;color:var(--ac)}
+.ev .d{font-size:38px;line-height:1.28;color:var(--ink);font-weight:500}
+.steps{margin-top:54px}
+.stp{display:grid;grid-template-columns:76px 1fr;gap:26px;align-items:center;padding:22px 0}
+.stp .num{background:#A5B4FC;color:var(--ink)}
+.stp .t{font-family:'Schibsted Grotesk',sans-serif;font-weight:800;font-size:52px;color:#fff;letter-spacing:-.02em}
+.link{margin-top:40px;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:34px;line-height:1.45;color:#E6E8EE;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);border-radius:24px;padding:30px 34px}
+.link span{color:#A5B4FC}
+.ok{margin-top:36px;font-size:34px;line-height:1.6}
+.ok div:before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:#A5B4FC;margin-right:18px;vertical-align:4px}
+.ft{position:absolute;left:84px;right:84px;bottom:58px;display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:24px;letter-spacing:.12em;color:var(--mut)}
+.dk .ft{color:#8B93A1}
+.fio{width:120px;height:5px;border-radius:4px;background:linear-gradient(90deg,var(--ink) 50%,var(--ac) 50%)}
+.dk .fio{background:linear-gradient(90deg,#fff 50%,#A5B4FC 50%)}
+.pill{display:flex;align-items:center;gap:14px;background:var(--ac);color:#fff;border-radius:40px;padding:14px 18px 14px 28px;font-family:'Red Hat Text',sans-serif;font-weight:700;font-size:26px;letter-spacing:0}
+.pill i{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px}
+</style></head><body>
+
+<!-- 1 capa -->
+<div class="s" id="s1">
+  <div class="hd"><b>Kit Claude Assistente Roger</b><span>01/05</span></div>
+  <div class="bd">
+    <div class="ey">Para o seu Claude Code</div>
+    <h1>Um assistente que <span>trabalha</span>, não só responde.</h1>
+    <p class="p">Ele programa, desenha, edita vídeo, revisa contrato e aconselha o negócio. <b>E só diz que terminou depois de conferir.</b></p>
+    <div class="stats">
+      <div class="st"><div class="n">65</div><div class="l">skills<br>especialistas</div></div>
+      <div class="st"><div class="n">9</div><div class="l">frentes do<br>dia a dia</div></div>
+      <div class="st"><div class="n">1</div><div class="l">link para<br>instalar</div></div>
+    </div>
+  </div>
+  <div class="ft"><div class="fio"></div><div class="pill">Arraste para o lado <i>→</i></div></div>
+</div>
+
+<!-- 2 o que vai 1 -->
+<div class="s" id="s2">
+  <div class="hd"><b>Kit Claude Assistente Roger</b><span>02/05</span></div>
+  <div class="bd">
+    <div class="ey">O que vai no kit</div>
+    <h1>Um time <span>inteiro</span>.</h1>
+    <div class="list">
+      <div class="it"><div class="num">1</div><div><div class="t">Jeito de trabalhar</div><div class="d">Executa, testa e pede seu ok antes de gastar ou apagar.</div></div></div>
+      <div class="it"><div class="num">2</div><div><div class="t">Diretoria <small>20 skills</small></div><div class="d">CEO, CFO, marketing e vendas para decidir antes de gastar.</div></div></div>
+      <div class="it"><div class="num">3</div><div><div class="t">Código e segurança <small>11</small></div><div class="d">Sistema que funciona de verdade, não só bonito.</div></div></div>
+      <div class="it"><div class="num">4</div><div><div class="t">Design de sites <small>25</small></div><div class="d">Página de venda pronta em uma conversa.</div></div></div>
+    </div>
+  </div>
+  <div class="ft"><div class="fio"></div><div class="pill">Arraste para o lado <i>→</i></div></div>
+</div>
+
+<!-- 3 o que vai 2 -->
+<div class="s" id="s3">
+  <div class="hd"><b>Kit Claude Assistente Roger</b><span>03/05</span></div>
+  <div class="bd">
+    <div class="ey">O que vai no kit</div>
+    <h1>E mais <span>cinco</span>.</h1>
+    <div class="list">
+      <div class="it"><div class="num">5</div><div><div class="t">Artes da marca</div><div class="d">Post e anúncio sempre no padrão.</div></div></div>
+      <div class="it"><div class="num">6</div><div><div class="t">Edição de vídeo</div><div class="d">Reel cortado, legendado e com som certo.</div></div></div>
+      <div class="it"><div class="num">7</div><div><div class="t">Jurídico Brasil</div><div class="d">Contrato revisado antes de assinar.</div></div></div>
+      <div class="it"><div class="num">8</div><div><div class="t">Painel de consumo</div><div class="d">Você vê o gasto e o plano rende mais.</div></div></div>
+      <div class="it"><div class="num">9</div><div><div class="t">Segundo Cérebro</div><div class="d">Lembra do que vocês já decidiram.</div></div></div>
+    </div>
+  </div>
+  <div class="ft"><div class="fio"></div><div class="pill">Arraste para o lado <i>→</i></div></div>
+</div>
+
+<!-- 4 um dia -->
+<div class="s" id="s4">
+  <div class="hd"><b>Kit Claude Assistente Roger</b><span>04/05</span></div>
+  <div class="bd">
+    <div class="ey">Na prática</div>
+    <h1>Um dia com <span>o kit</span>.</h1>
+    <div class="day">
+      <div class="ev"><div class="h">08h</div><div class="d">Lista as pendências do dia.</div></div>
+      <div class="ev"><div class="h">10h</div><div class="d">Revisa o contrato que chegou.</div></div>
+      <div class="ev"><div class="h">13h</div><div class="d">Entrega o post da semana pronto.</div></div>
+      <div class="ev"><div class="h">15h</div><div class="d">Faz a conta: vale contratar?</div></div>
+      <div class="ev"><div class="h">17h</div><div class="d">Ajusta o site, testado, com seu ok.</div></div>
+      <div class="ev"><div class="h">19h</div><div class="d">Edita o reel do dia.</div></div>
+    </div>
+  </div>
+  <div class="ft"><div class="fio"></div><div class="pill">Arraste para o lado <i>→</i></div></div>
+</div>
+
+<!-- 5 instalar -->
+<div class="s dk" id="s5">
+  <div class="hd"><b>Kit Claude Assistente Roger</b><span>05/05</span></div>
+  <div class="bd">
+    <div class="ey">Como instalar</div>
+    <h1>Cola o link. <span>Ele instala sozinho.</span></h1>
+    <div class="steps">
+      <div class="stp"><div class="num">1</div><div class="t">Abra o Claude Code</div></div>
+      <div class="stp"><div class="num">2</div><div class="t">Cole o link abaixo</div></div>
+      <div class="stp"><div class="num">3</div><div class="t">Responda “sim”</div></div>
+    </div>
+    <div class="link">github.com/allisonvillalba-alt/<br><span>kit-claude-assistente-roger</span></div>
+    <div class="ok"><div>Faz backup antes e não apaga nada</div><div>Windows e Mac</div></div>
+  </div>
+  <div class="ft"><div class="fio"></div><div>KIT CLAUDE</div></div>
+</div>
+
+</body></html>
