@@ -1,10 +1,32 @@
 # Kit Claude Assistente Roger
 
+Kit para o Claude Code: protocolo de trabalho em PT-BR, 65 skills, barra de status, modo econômico e Segundo Cérebro.
+
+**Para instalar, basta colar o link deste repositório no Claude Code e dizer "sim" quando ele perguntar.**
+
+## Instalação em um comando
+
+Quem instala pode ser o próprio Claude Code. O comando baixa (ou atualiza) o kit em `~/kit-claude-assistente-roger` e roda o instalador, que faz backup antes e não apaga nada.
+
+**Windows (PowerShell):**
+```powershell
+$k="$HOME\kit-claude-assistente-roger"; if (Test-Path $k) { git -C $k pull } else { git clone https://github.com/allisonvillalba-alt/kit-claude-assistente-roger $k }; powershell -NoProfile -ExecutionPolicy Bypass -File "$k\install.ps1" -Brain -Liberado -McpJuridico
+```
+
+**macOS / Linux:**
+```bash
+k="$HOME/kit-claude-assistente-roger"; if [ -d "$k" ]; then git -C "$k" pull; else git clone https://github.com/allisonvillalba-alt/kit-claude-assistente-roger "$k"; fi; bash "$k/install.sh" --brain --liberado
+```
+
+### Depois do comando (o Claude faz junto com você)
+
+1. Conferir a saída: as skills foram copiadas, o `~/.claude/settings.json` é um JSON válido e o caminho do backup aparece.
+2. Fazer até 6 perguntas, numa mensagem só, para preencher a seção **"0. SOBRE MIM"** do `~/.claude/CLAUDE.md` (ou `~/.claude/CLAUDE.kit.md`): nome, o que faz, negócio e setor, ferramentas que usa, máquina e nível técnico. Gravar as respostas.
+3. Pedir para reiniciar o Claude Code.
+
+O `-McpJuridico` só instala os servidores de leis se houver Python 3.10+; sem Python, o passo é pulado e o resto segue normal.
+
 ![O que vem no kit](arte/kit-claude-assistente-roger.png)
-
-## Jeito mais fácil: o próprio Claude instala
-
-Abra o Claude Code e cole o texto do arquivo **[COLE-NO-CLAUDE.md](COLE-NO-CLAUDE.md)**. Ele clona este repositório, lê o instalador, roda, confere e entrevista você para preencher o seu perfil.
 
 ---
 
