@@ -1,0 +1,25 @@
+{
+  "env": {
+    "ENABLE_TOOL_SEARCH": "true"
+  },
+  "language": "portuguese (Brazil)",
+  "spinnerVerbs": {
+    "mode": "replace",
+    "verbs": ["Pensando", "Analisando", "Raciocinando", "Processando", "Planejando", "Calculando", "Investigando", "Construindo", "Organizando", "Elaborando", "Conferindo", "Montando"]
+  },
+  "spinnerTipsOverride": {
+    "excludeDefault": true,
+    "tips": [
+      "Dica: aperte Esc para interromper o Claude a qualquer momento",
+      "Dica: aperte Esc duas vezes para voltar a uma mensagem anterior",
+      "Dica: Shift+Tab alterna entre os modos de permissão",
+      "Dica: digite ! antes de um comando para rodá-lo direto no terminal",
+      "Dica: use @ para citar um arquivo na sua mensagem",
+      "Dica: /clear começa uma conversa nova e economiza tokens",
+      "Dica: /compact resume a conversa quando o contexto estiver cheio",
+      "Dica: /model troca o modelo usado na sessão",
+      "Dica: /resume retoma uma conversa anterior",
+      "Dica: Ctrl+V cola imagens e prints na conversa"
+    ]
+  }
+}
