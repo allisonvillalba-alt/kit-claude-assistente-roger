@@ -1,11 +1,13 @@
-﻿# Kit Claude Pro - instalador para Windows (PowerShell 5.1+)
-# Uso:  powershell -ExecutionPolicy Bypass -File .\install.ps1 [-Force] [-Brain] [-McpJuridico]
+﻿# Kit Claude Assistente Roger - instalador para Windows (PowerShell 5.1+)
+# Uso:  powershell -ExecutionPolicy Bypass -File .\install.ps1 [-Force] [-Brain] [-Liberado] [-McpJuridico]
 #   -Force        sobrescreve skills que já existirem com o mesmo nome
 #   -Brain        cria o Segundo Cérebro em ~/.claude/brain e liga o log de sessões
+#   -Liberado     libera o Claude para ler, editar, rodar comandos e pesquisar sem pedir confirmação
+#                 (bloqueia só comandos catastróficos: apagar disco, formatar, push --force)
 #   -McpJuridico  instala os servidores MCP de legislação e jurisprudência BR (precisa de Python 3.10+)
 # Nada é apagado: CLAUDE.md e settings.json originais vão para ~/.claude/backups/kit-<data>.
 
-param([switch]$Force, [switch]$Brain, [switch]$McpJuridico)
+param([switch]$Force, [switch]$Brain, [switch]$Liberado, [switch]$McpJuridico)
 
 $ErrorActionPreference = 'Stop'
 $kit    = $PSScriptRoot
@@ -21,7 +23,7 @@ function Add-Prop($obj, $name, $value) {
     return $false
 }
 
-Say "`n== Kit Claude Pro ==" 'Yellow'
+Say "`n== Kit Claude Assistente Roger ==" 'Yellow'
 New-Item -ItemType Directory -Force $claude, $bak, (Join-Path $claude 'skills'), (Join-Path $claude 'output-styles') | Out-Null
 
 # 1. Backup
@@ -40,7 +42,7 @@ if (-not (Test-Path $target)) {
     Copy-Item (Join-Path $kit 'templates\CLAUDE.md') (Join-Path $claude 'CLAUDE.kit.md') -Force
     $cur = [IO.File]::ReadAllText($target, [Text.Encoding]::UTF8)
     if ($cur -notmatch [regex]::Escape('@~/.claude/CLAUDE.kit.md')) {
-        [IO.File]::AppendAllText($target, "`n`n# Kit Claude Pro`n@~/.claude/CLAUDE.kit.md`n", $utf8)
+        [IO.File]::AppendAllText($target, "`n`n# Kit Claude Assistente Roger`n@~/.claude/CLAUDE.kit.md`n", $utf8)
     }
     Say "[2/6] Já havia CLAUDE.md: o kit entrou como CLAUDE.kit.md (importado no fim do seu arquivo)"
 }
@@ -90,6 +92,19 @@ try {
             $new = @($existing) + $entry
             if ($s.hooks.PSObject.Properties['SessionEnd']) { $s.hooks.SessionEnd = $new } else { $s.hooks | Add-Member -NotePropertyName SessionEnd -NotePropertyValue $new }
         }
+    }
+    if ($Liberado) {
+        Add-Prop $s 'permissions' ([pscustomobject]@{}) | Out-Null
+        $allow = @('Bash', 'PowerShell', 'Read', 'Edit', 'Write', 'Glob', 'Grep', 'NotebookEdit', 'WebFetch', 'WebSearch', 'mcp__leis', 'mcp__br-juris')
+        $deny  = @('Bash(rm -rf /)', 'Bash(rm -rf /*)', 'Bash(rm -rf ~)', 'Bash(rm -rf ~/*)', 'Bash(git push --force*)', 'Bash(git push -f*)', 'Bash(mkfs*)', 'Bash(dd if=*)',
+                   'PowerShell(Format-Volume*)', 'PowerShell(Clear-Disk*)', 'PowerShell(Remove-Item -Recurse -Force C:\*)', 'PowerShell(git push --force*)', 'PowerShell(git push -f*)')
+        foreach ($pair in @(@('allow', $allow), @('deny', $deny))) {
+            $cur = @(@($s.permissions.($pair[0])) | Where-Object { $_ })
+            $merged = @($cur + $pair[1] | Select-Object -Unique)
+            if ($s.permissions.PSObject.Properties[$pair[0]]) { $s.permissions.($pair[0]) = $merged } else { $s.permissions | Add-Member -NotePropertyName $pair[0] -NotePropertyValue $merged }
+        }
+        if ($s.permissions.PSObject.Properties['defaultMode']) { $s.permissions.defaultMode = 'acceptEdits' } else { $s.permissions | Add-Member -NotePropertyName defaultMode -NotePropertyValue 'acceptEdits' }
+        Say "      Permissões liberadas (só o catastrófico fica bloqueado)" 'DarkYellow'
     }
     [IO.File]::WriteAllText($sp, ($s | ConvertTo-Json -Depth 20), $utf8)
     Say "[5/6] settings.json atualizado (PT-BR, dicas, busca de ferramentas, barra de status)"

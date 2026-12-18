@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Kit Claude Pro - instalador para macOS/Linux
-# Uso: bash install.sh [--force] [--brain]
+# Kit Claude Assistente Roger - instalador para macOS/Linux
+# Uso: bash install.sh [--force] [--brain] [--liberado]
 # Nada é apagado: CLAUDE.md e settings.json originais vão para ~/.claude/backups/kit-<data>.
 set -euo pipefail
 
 KIT="$(cd "$(dirname "$0")" && pwd)"
 C="$HOME/.claude"
 BAK="$C/backups/kit-$(date +%Y%m%d-%H%M%S)"
-FORCE=0; BRAIN=0
-for a in "$@"; do case "$a" in --force) FORCE=1;; --brain) BRAIN=1;; esac; done
+FORCE=0; BRAIN=0; LIB=0
+for a in "$@"; do case "$a" in --force) FORCE=1;; --brain) BRAIN=1;; --liberado) LIB=1;; esac; done
 
 mkdir -p "$C/skills" "$C/output-styles" "$BAK"
 for f in CLAUDE.md settings.json; do [ -f "$C/$f" ] && cp "$C/$f" "$BAK/"; done
@@ -18,7 +18,7 @@ if [ ! -f "$C/CLAUDE.md" ]; then
   cp "$KIT/templates/CLAUDE.md" "$C/CLAUDE.md"; echo "[2/5] CLAUDE.md instalado"
 else
   cp "$KIT/templates/CLAUDE.md" "$C/CLAUDE.kit.md"
-  grep -q '@~/.claude/CLAUDE.kit.md' "$C/CLAUDE.md" || printf '\n\n# Kit Claude Pro\n@~/.claude/CLAUDE.kit.md\n' >> "$C/CLAUDE.md"
+  grep -q '@~/.claude/CLAUDE.kit.md' "$C/CLAUDE.md" || printf '\n\n# Kit Claude Assistente Roger\n@~/.claude/CLAUDE.kit.md\n' >> "$C/CLAUDE.md"
   echo "[2/5] Já havia CLAUDE.md: o kit entrou como CLAUDE.kit.md (importado no fim)"
 fi
 
@@ -36,7 +36,7 @@ echo "[4/5] Estilo 'Econômico'$( [ $BRAIN -eq 1 ] && echo ' e Segundo Cérebro 
 
 # settings.json: só acrescenta chaves que faltam (precisa de python3)
 if command -v python3 >/dev/null; then
-  python3 - "$C/settings.json" "$KIT/config/settings.kit.json" <<'PY'
+  python3 - "$C/settings.json" "$KIT/config/settings.kit.json" "$LIB" <<'PY'
 import json, os, sys
 sp, fp = sys.argv[1], sys.argv[2]
 s = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {}
@@ -44,6 +44,13 @@ f = json.load(open(fp, encoding="utf-8"))
 s.setdefault("env", {}).setdefault("ENABLE_TOOL_SEARCH", "true")
 for k in ("language", "spinnerVerbs", "spinnerTipsOverride"):
     s.setdefault(k, f[k])
+if sys.argv[3] == "1":
+    p = s.setdefault("permissions", {})
+    allow = ["Bash", "Read", "Edit", "Write", "Glob", "Grep", "NotebookEdit", "WebFetch", "WebSearch", "mcp__leis", "mcp__br-juris"]
+    deny = ["Bash(rm -rf /)", "Bash(rm -rf /*)", "Bash(rm -rf ~)", "Bash(rm -rf ~/*)", "Bash(git push --force*)", "Bash(git push -f*)", "Bash(mkfs*)", "Bash(dd if=*)"]
+    for k, v in (("allow", allow), ("deny", deny)):
+        p[k] = list(dict.fromkeys(p.get(k, []) + v))
+    p["defaultMode"] = "acceptEdits"
 json.dump(s, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 PY
   echo "[5/5] settings.json atualizado"

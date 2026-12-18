@@ -1,23 +1,33 @@
-# Kit Claude Pro
+# Kit Claude Assistente Roger
+
+![O que vem no kit](arte/kit-claude-assistente-roger.png)
+
+## Jeito mais fácil: o próprio Claude instala
+
+Abra o Claude Code e cole o texto do arquivo **[COLE-NO-CLAUDE.md](COLE-NO-CLAUDE.md)**. Ele clona este repositório, lê o instalador, roda, confere e entrevista você para preencher o seu perfil.
+
+---
 
 Pacote para deixar o **Claude Code** com o mesmo nível de um assistente técnico e estratégico afiado: protocolo de comportamento em PT-BR, 65 skills (código, segurança, design, vídeo, jurídico BR, conselho C-level), barra de status com consumo de contexto, modo econômico de tokens e um Segundo Cérebro opcional.
 
 Não traz nenhum dado de empresa, marca ou cliente: você preenche o seu.
 
-## Instalar
+## Instalar à mão
 
-Pré-requisito: [Claude Code](https://docs.claude.com/claude-code) instalado e logado.
+Pré-requisito: [Claude Code](https://docs.claude.com/claude-code) e Git instalados.
 
 **Windows (PowerShell):**
 ```powershell
-cd kit-claude-pro
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -Brain
+git clone https://github.com/allisonvillalba-alt/kit-claude-assistente-roger
+cd kit-claude-assistente-roger
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Brain -Liberado
 ```
 
 **macOS / Linux:**
 ```bash
-cd kit-claude-pro
-bash install.sh --brain
+git clone https://github.com/allisonvillalba-alt/kit-claude-assistente-roger
+cd kit-claude-assistente-roger
+bash install.sh --brain --liberado
 ```
 
 Opções:
@@ -26,6 +36,7 @@ Opções:
 |---|---|
 | `-Force` / `--force` | troca skills que você já tenha com o mesmo nome |
 | `-Brain` / `--brain` | cria o Segundo Cérebro em `~/.claude/brain/Brain.md` (e, no Windows, o log automático de sessões) |
+| `-Liberado` / `--liberado` | o Claude lê, edita, roda comandos e pesquisa sem pedir confirmação a cada passo. Continuam bloqueados: apagar o disco ou a pasta do usuário, formatar e `git push --force` |
 | `-McpJuridico` (Windows) | instala os servidores MCP `leis` (legislação) e `br-juris` (Câmara, Senado, STJ, TST, TCU, CARF, DataJud). Precisa de Python 3.10+ |
 
 O instalador **não apaga nada**: faz backup do `CLAUDE.md` e do `settings.json` em `~/.claude/backups/kit-<data>` e só acrescenta configurações que ainda não existem. Se você já tem um `CLAUDE.md`, o kit entra como `CLAUDE.kit.md`, importado no fim do seu.
